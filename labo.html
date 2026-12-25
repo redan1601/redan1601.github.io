@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Labo du sens · Goûts et actions</title>
+<style>
+:root{color-scheme:light;--ink:#17243a;--nav:#142238;--paper:#fbf9f4;--blue:#245687;--gold:#a27533;--line:#ded5c5;--muted:#495972}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.48 system-ui,sans-serif}
+header{background:var(--nav);color:#fff;padding:1.15rem 1rem}header a{color:#ffe0a6}header>* ,main,footer{max-width:740px;margin-inline:auto}header h1{font:700 clamp(1.9rem,6vw,2.7rem)/1.1 Georgia,serif;margin-block:.45rem}header p{margin-block:.35rem}main,footer{padding:1rem}h2{font:700 1.45rem/1.2 Georgia,serif;margin:0 0 .45rem}p{margin:.5rem 0}.hint{color:var(--muted);font-size:.92rem}
+.panel{padding:1rem;margin:0 0 1rem;border:1px solid var(--line);border-radius:.85rem;background:#fffdf9}.profiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:.9rem 0}fieldset{min-width:0;border:1px solid var(--line);border-radius:.6rem;padding:.45rem .7rem .75rem;margin:0}legend{font-weight:750;color:#223c64}.group{font-size:.87rem;font-weight:700;color:var(--muted);margin:.35rem 0 .15rem}.weight{display:flex;align-items:center;justify-content:space-between;gap:.45rem;margin:.27rem 0}
+input{width:5.2rem;max-width:48%;min-height:36px;border:1px solid #918a7f;border-radius:.32rem;background:white;color:var(--ink);padding:.26rem .35rem;font:inherit;font-variant-numeric:tabular-nums}button{background:#223c64;color:#fff;border:0;border-radius:.45rem;min-height:44px;padding:.55rem .95rem;font:inherit;font-weight:750;cursor:pointer}button:hover{background:#324f79}:focus-visible{outline:2px solid #a34a10;outline-offset:3px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid var(--line);padding:.5rem .3rem}th:first-child{text-align:left}thead th{color:#223c64}tbody th{font-weight:600}tfoot{font-weight:750}#results:focus{outline:none}summary{cursor:pointer;color:var(--blue);font-weight:700}
+@media(max-width:390px){.profiles{gap:.4rem}fieldset{padding:.32rem}.weight{gap:.2rem;font-size:.9rem}input{width:3.55rem;padding:.2rem}.panel{padding:.67rem}}
+
+.calcul{margin-top:1rem}.calcul[hidden]{display:none}.branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.branche,.fusion{border:1px solid var(--line);border-radius:.5rem;padding:.55rem .65rem;background:#fff}.branche small{display:block;color:var(--muted)}.fusion{margin:.5rem 0;background:#f3ecde}.cas{border-top:1px solid var(--line);margin:.7rem 0;padding-top:.45rem}.analyse table{font-variant-numeric:tabular-nums}.analyse tr.selectionnee{background:#edf1f8}.analyse th,.analyse td{font-size:.875rem}@media(max-width:420px){.branches{grid-template-columns:1fr}}
+</style><style>
+.site-nav{display:flex;flex-wrap:wrap;gap:.35rem .5rem;align-items:center;margin:0 0 1.1rem!important;font:600 .94rem/1.3 system-ui,sans-serif}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:.45rem .7rem;border:1px solid currentColor;border-radius:.5rem;text-decoration:none;color:inherit}
+.site-nav a[aria-current=page]{background:#ffdf9c;color:#182a42;border-color:#ffdf9c}
+.site-nav a:hover{text-decoration:underline}
+.research{border:1px solid var(--line,#d5cebf);border-radius:.85rem;padding:clamp(.85rem,3vw,1.5rem);margin:0 0 1.25rem;background:var(--card,#fffdf9);overflow-wrap:anywhere;scroll-margin-top:1rem}
+.research h2{margin:.4rem 0 .75rem}.research h3{font-size:1.04rem;margin:1.1rem 0 .3rem}.research p{margin:.55rem 0}.research figure{background:rgba(127,127,127,.07);border-left:3px solid #a27533;margin:1rem 0;padding:.8rem}
+.research figcaption{font-weight:750}.research small{display:block;color:inherit;opacity:.85}
+.research .legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.88rem;margin:.5rem 0}
+.research .legend span:first-child{color:#245687}.research .legend span:nth-child(2){color:#866329}
+.research .pair{margin:.65rem 0}.research .track{display:flex;align-items:center;gap:.5rem;margin:.3rem 0}
+.research .track i{display:block;width:var(--v);max-width:calc(100% - 4.2rem);height:.54rem;border-radius:1rem;background:#438aca}
+.research .track.control i{background:#bc9353}.research .track span{white-space:nowrap;font-size:.88rem}
+.research .labo-plot{display:block;width:100%;height:auto}.research .labo-table{width:100%;border-collapse:collapse;font-size:clamp(.75rem,2.4vw,.9rem)}
+.research .labo-table th,.research .labo-table td{text-align:right;border-bottom:1px solid var(--line);padding:.35rem .2rem}
+.research .labo-table th:first-child{text-align:left}.research .labo-table th{vertical-align:bottom}
+.research details{margin:.8rem 0}.research summary{cursor:pointer;font-weight:700}
+.project-jump{display:inline-flex;min-height:44px;align-items:center;border-radius:.5rem;padding:.5rem .85rem;font-weight:750;background:#ffdf9c;color:#182a42!important;text-decoration:none;margin:.5rem 0}
+.demo-heading{margin:1.4rem 0 .25rem;font:700 1.5rem/1.2 system-ui,sans-serif}.demo-scope{font-size:.94rem}
+.mechanisms{display:grid;gap:.3rem;margin:.5rem 0}.mechanisms dt{font-weight:750;color:#223c64}.mechanisms dd{margin:0 0 .45rem}.taste-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:1rem 0}.taste-comparison>div{background:#edf1f7;border:1px solid #d5deea;border-radius:.65rem;padding:clamp(.65rem,2vw,1rem);display:flex;flex-direction:column;justify-content:space-between;gap:.45rem}.taste-comparison>div+div{background:#f7efdd;border-color:#e5d5ad}.taste-comparison span{font-size:.92rem;font-weight:650;line-height:1.35}.taste-comparison strong{font-size:clamp(1.5rem,6vw,2rem);font-variant-numeric:tabular-nums;line-height:1.1;color:#223c64}.project-footer{border-top:1px solid var(--line);margin:1.5rem 0 0;padding:1rem 0}
+@media(max-width:500px){.site-nav{gap:.35rem}.site-nav a{font-size:.84rem;padding:.4rem .55rem}.research figure{padding:.5rem}}
+</style></head>
+<body><header><nav class="site-nav" aria-label="Navigation du portfolio"><a href="index.html">Accueil</a><a href="adian.html">Adian</a><a href="bob.html">Bob</a><a href="labo.html" aria-current="page">Labo du sens</a></nav><h1>Labo du sens</h1><p>Plusieurs IA peuvent-elles vivre dans un même environnement sans devenir des copies les unes des autres ?</p><a class="project-jump" href="#demo-labo">Tester la démo</a></header>
+<main><section class="research" id="labo" aria-label="Démarche et résultats du prototype">
+<h2>Hypothèse</h2><p>Des agents qui évoluent dans le même monde et apprennent à partir des mêmes lois pourraient développer des manières d’agir distinctes si chacun possède une préférence propre, en plus de son apprentissage.</p>
+<h3>Deux mécanismes</h3><dl class="mechanisms"><dt>Le goût</dt><dd>Un petit sous-réseau à poids fixes, propre à chaque élève. Il donne une préférence à certaines actions ou objets sans leur attribuer une valeur de réussite. Il influence le choix sans imposer systématiquement une action et ne se modifie pas par le gradient.</dd><dt>L’apprentissage</dt><dd>Le réseau appris ajuste séparément ses prévisions à partir des conséquences des actions. Le choix résulte de ces prévisions et du goût. Les expériences vécues peuvent donc différer d’un élève à l’autre.</dd></dl>
+<h3>Protocole principal : isoler le goût</h3><p>Dans un monde simulé où plusieurs élèves peuvent manger, boire et lire, comparer le comportement des binômes sur 20 graines. Neutraliser le goût ou le réactiver à un seul endroit du mécanisme, puis mesurer leur ressemblance comportementale.</p>
+<h3>Résultats mesurés</h3><div class="taste-comparison" aria-label="Ressemblance moyenne des binômes selon le goût"><div><span>Goût neutralisé</span><strong>0,96</strong></div><div><span>Goût dans les actions</span><strong>0,42</strong></div></div><p>Avec le goût seulement dans les actions (poids 0,005), la ressemblance moyenne passe de 0,96 à 0,42. Avec le goût seulement dans le livre, elle vaut 0,99. La ressemblance est un indice de 0 à 1 : plus il approche de 1, plus les comportements se ressemblent.</p>
+<h3>Conclusion du test principal</h3><p>Dans ces conditions, un petit sous-réseau fixe suffit à diversifier les comportements observés. Son emplacement compte : le goût dans les actions produit ici davantage de différences que le goût seulement dans le livre.</p>
+</section><section class="research" id="histoire" aria-label="Expérience de restitution du goût"><h2>Test complémentaire : l’histoire de chaque élève</h2><p>Que reste-t-il de l’expérience acquise lorsque l’élève retrouve son goût d’origine ? En changeant le goût sans effacer l’état appris, on peut distinguer son influence immédiate de la trace de l’apprentissage.</p>
+<h3>Protocole</h3><ol><li><strong>Échanger sans réinitialiser.</strong> Sur 10 élèves observés, le goût est échangé au pas 4 000 en conservant l’état appris. Le premier choix change chez 7 élèves, avant toute nouvelle mise à jour.</li><li><strong>Rendre le goût au pas 8 000.</strong> Trois branches : témoin inchangé, goût emprunté conservé, goût d’origine rendu. Les deux branches ayant changé de goût ont le même état juste avant la restitution. Le suivi s’arrête au pas 12 000.</li></ol><h3>Résultats mesurés · V6</h3><figure><figcaption>Retour vers le comportement du témoin</figcaption><div class="legend"><span>● Goût initial rendu</span><span>◆ Goût emprunté conservé</span></div><svg class="labo-plot" viewBox="0 0 510 210" role="img" aria-labelledby="labo-plot-title"><title id="labo-plot-title">Similarité au témoin après restitution du goût : hausse rapide, puis recul partiel</title><line x1="52" x2="478" y1="174" y2="174" stroke="#d7ccba"/><text x="0" y="178" font-size="12">0,00</text><line x1="52" x2="478" y1="141.5" y2="141.5" stroke="#d7ccba"/><text x="0" y="145.5" font-size="12">0,25</text><line x1="52" x2="478" y1="109" y2="109" stroke="#d7ccba"/><text x="0" y="113" font-size="12">0,50</text><line x1="52" x2="478" y1="76.5" y2="76.5" stroke="#d7ccba"/><text x="0" y="80.5" font-size="12">0,75</text><line x1="52" x2="478" y1="44" y2="44" stroke="#d7ccba"/><text x="0" y="48" font-size="12">1,00</text><line x1="54" x2="54" y1="25" y2="174" stroke="#6b7280" stroke-dasharray="3 4"/><text x="54" y="19" font-size="12">Restitution à 8 000 pas</text><polyline fill="none" stroke="#245687" stroke-width="3" points="54,128.656 156,58.768 258,54.751000000000005 360,87.771 462,83.68900000000001"/><circle cx="54" cy="128.656" r="4" fill="#245687"><title>8000 pas : 0,35</title></circle><circle cx="156" cy="58.768" r="4" fill="#245687"><title>9000 pas : 0,89</title></circle><circle cx="258" cy="54.751000000000005" r="4" fill="#245687"><title>10000 pas : 0,92</title></circle><circle cx="360" cy="87.771" r="4" fill="#245687"><title>11000 pas : 0,66</title></circle><circle cx="462" cy="83.68900000000001" r="4" fill="#245687"><title>12000 pas : 0,69</title></circle><polyline fill="none" stroke="#866329" stroke-width="3" stroke-dasharray="5 4" points="54,128.656 156,123.768 258,124.57400000000001 360,129.761 462,125.64"/><circle cx="54" cy="128.656" r="4" fill="#866329"><title>8000 pas : 0,35</title></circle><circle cx="156" cy="123.768" r="4" fill="#866329"><title>9000 pas : 0,39</title></circle><circle cx="258" cy="124.57400000000001" r="4" fill="#866329"><title>10000 pas : 0,38</title></circle><circle cx="360" cy="129.761" r="4" fill="#866329"><title>11000 pas : 0,34</title></circle><circle cx="462" cy="125.64" r="4" fill="#866329"><title>12000 pas : 0,37</title></circle><text x="54" y="194" font-size="12" text-anchor="middle">8 000</text><text x="156" y="194" font-size="12" text-anchor="middle">9 000</text><text x="258" y="194" font-size="12" text-anchor="middle">10 000</text><text x="360" y="194" font-size="12" text-anchor="middle">11 000</text><text x="462" y="194" font-size="12" text-anchor="middle">12 000</text></svg><small>Moyenne sur 10 élèves. La ressemblance vaut de 0 à 1 et compare la fréquence des choix des 1 000 derniers pas à celle d’un témoin qui n’a jamais changé de goût. Au pas 8 000, les deux branches ont encore le même historique.</small>
+<details><summary>Valeurs de la courbe et choix encore différents</summary><table class="labo-table"><thead><tr><th scope="col">Pas</th><th scope="col">Goût rendu</th><th scope="col">Goût gardé</th><th scope="col">Écarts au témoin<br>à goût identique</th></tr></thead><tbody><tr><th scope="row">8 000</th><td>0,35</td><td>0,35</td><td>131 / 540</td></tr><tr><th scope="row">9 000</th><td>0,89</td><td>0,39</td><td>146 / 540</td></tr><tr><th scope="row">10 000</th><td>0,92</td><td>0,38</td><td>169 / 540</td></tr><tr><th scope="row">11 000</th><td>0,66</td><td>0,34</td><td>177 / 540</td></tr><tr><th scope="row">12 000</th><td>0,69</td><td>0,37</td><td>132 / 540</td></tr></tbody></table><small>La dernière colonne compare la branche à goût rendu au témoin, en réutilisant le goût d’origine et 54 situations standardisées par élève.</small></details></figure>
+<h3>Conclusion</h3><p><strong>Ce qui revient :</strong> la ressemblance au témoin monte de 0,35 à 0,89 sur les 1 000 premiers pas après restitution, puis redescend à 0,69 au dernier relevé. À la fin, elle est de 0,37 si le goût emprunté est conservé.</p>
+<p><strong>Ce qui reste différent :</strong> 4 000 pas après restitution, les versions testées font encore des choix différents dans <strong>132 des 540 situations</strong> proposées à goût identique. Rendre un goût ne remet donc pas l’apprentissage à zéro.</p>
+<details><summary>Limites du protocole</summary>
+<p><strong>Limites :</strong> une différence de comportement ne démontre ni une individualité humaine ni un ressenti. Les 540 comparaisons correspondent à 54 situations standardisées pour chacun des 10 élèves, pas à 540 essais indépendants. Les fréquences de choix incluent des combinaisons sans effet spécifique ; le test à situations identiques se limite aux actions possibles dans le contexte. Ce prototype mesure des choix et des prévisions apprises, pas un ressenti. Il ne montre pas que l’écart est permanent.</p>
+<small>Conception du Labo, du goût et de l’hypothèse : Rédan Ponchant-Benony. Vérifications et restitution : essais complémentaires sur la V6, sans modification du prototype.</small></details>
+</section><h2 class="demo-heading" id="demo-labo">Démo interactive</h2><p class="demo-scope"><strong>Version simplifiée.</strong> Cette démo montre comment les poids du goût peuvent orienter les choix. Elle ne relance pas le protocole original.</p>
+<section class="panel" aria-labelledby="titre-poids"><h2 id="titre-poids">1. Entrez les poids</h2>
+<p id="weight-help">Chaque nombre est le poids d’une connexion vers le neurone de goût. Seules les entrées du verbe et de l’objet évalués sont actives. Entrez un nombre entre −10 et +10 : un positif attire, un négatif repousse, zéro est neutre. Pour « manger une pomme », les poids de <strong>Manger</strong> et de <strong>Pomme</strong> s’additionnent.</p>
+<form id="settings" aria-describedby="weight-help"><div id="profiles" class="profiles"></div><button type="submit">Lancer les élèves</button> <span class="hint">240 actions par élève</span></form>
+<noscript><p>Activez JavaScript dans votre navigateur pour lancer les élèves.</p></noscript>
+</section>
+<section class="panel" id="results" aria-labelledby="titre-resultats" tabindex="-1" hidden><h2 id="titre-resultats">2. Voyez ce qu’ils ont fait</h2>
+<p class="hint" id="run-status" role="status"></p>
+<table><thead><tr><th scope="col">Action</th><th scope="col">Élève A</th><th scope="col">Élève B</th></tr></thead><tbody id="counts"></tbody><tfoot id="total"></tfoot></table>
+<details class="calcul" id="decision"><summary>Voir comment les deux branches ont choisi</summary><div id="traces" class="analyse"></div></details>
+</section>
+<details><summary>Ce que cette démo simule</summary><p>Les élèves partent sans apprentissage et traversent les mêmes situations. Le neurone linéaire de goût additionne ses deux entrées actives ; la branche d’apprentissage estime séparément la conséquence de l’action. Les deux sorties sont additionnées. Après le choix, la conséquence met à jour la branche d’apprentissage, pas les poids du goût. Les élèves essaient parfois aussi une action au hasard. Chaque clic repart de zéro avec les mêmes tirages pour permettre la comparaison.</p><p>C’est une simulation simplifiée : on règle directement les poids d’un neurone linéaire de goût ; la branche apprise est une table par situation et action, pas un réseau profond. On compte les actions, pas la compréhension du livre. Les mesures de la V6 sont présentées au-dessus de cette démo, dans la section de recherche.</p></details>
+<div class="project-footer"><nav class="site-nav" aria-label="Navigation du portfolio"><a href="index.html">Accueil</a><a href="adian.html">Adian</a><a href="bob.html">Bob</a><a href="labo.html" aria-current="page">Labo du sens</a></nav></div></main><footer><small>Labo du sens · Conception du projet et de l’hypothèse : Rédan Ponchant-Benony.</small></footer>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const labels=['Manger','Boire','Lire','Pomme','Noix','Eau','Livre'];
+const defaults=[[.1,0,0,.2,0,0,-.1],[0,0,.1,-.1,.1,0,.2]];
+const actions=[['Manger une pomme',0,3],['Manger une noix',0,4],['Boire de l’eau',1,5],['Lire dans le livre',2,6]];
+const world=[[.12,.10,.08,.54],[.73,.65,.16,.17],[.17,.08,.78,.20],[.59,.67,.62,.12]];
+const steps=240;
+const contexts=['Peu faim, peu soif','Faim','Soif','Faim et soif'];
+const tasteNeuron=(weights,verb,object)=>weights[verb]+weights[object];
+const fmt=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:3});
+function random(seed){let s=seed>>>0;return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};}
+function run(profiles){
+ const rnd=random(2026), score=profiles.map(()=>world.map(()=>actions.map(()=>0)));
+ const counts=profiles.map(()=>actions.map(()=>0)), traces=[];
+ for(let step=0;step<steps;step++){
+  const context=Math.floor(rnd()*world.length), exploration=rnd()<.12, randomAction=Math.floor(rnd()*actions.length);
+  const noise=actions.map(()=>(rnd()-.5)*.24);
+  profiles.forEach((weights,i)=>{
+   const learned=score[i][context];
+   const values=actions.map(([,verb,object],j)=>{
+     const taste=.10*tasteNeuron(weights,verb,object);
+     return {learned:learned[j],taste,total:learned[j]+taste};
+   });
+   const preference=values.map(x=>x.total);
+   const action=exploration?randomAction:preference.reduce((best,value,j)=>value>preference[best]?j:best,0);
+   counts[i][action]++;
+   if(!exploration)traces[i]={step:step+1,context,action,values,weights:weights.slice()};
+   learned[action]+=.22*(world[context][action]+noise[action]-learned[action]);
+  });
+ }
+ return {counts,traces};
+}
+function traceHtml({step,context,action,values,weights},i){
+ const [name,verb,object]=actions[action], {learned,taste,total}=values[action];
+ return '<section class="cas"><h3>Élève '+(i?'B':'A')+' · tour '+step+'</h3><p class="hint">'+contexts[context]+' · dernier choix fait au score, hors exploration.</p>'+
+ '<div class="branches"><div class="branche"><strong>Goût fixe</strong><small>Ce que vous réglez</small><p>('+labels[verb]+' '+fmt(weights[verb])+' + '+labels[object]+' '+fmt(weights[object])+') × 0,10 = <b>'+fmt(taste)+'</b></p></div>'+
+ '<div class="branche"><strong>Apprentissage</strong><small>Ce que l’élève ajuste</small><p>Valeur apprise pour cette action dans cette situation : <b>'+fmt(learned)+'</b></p></div></div>'+
+ '<div class="fusion"><strong>Score final : '+fmt(taste)+' + '+fmt(learned)+' ≈ '+fmt(total)+'</strong><br>Score le plus haut : '+name+'.</div>'+
+ '<table><thead><tr><th scope="col">Action</th><th scope="col">Goût</th><th scope="col">Appris</th><th scope="col">Total</th></tr></thead><tbody>'+actions.map(([label],j)=>'<tr'+(j===action?' class="selectionnee"':'')+'><th scope="row">'+label+'</th><td>'+fmt(values[j].taste)+'</td><td>'+fmt(values[j].learned)+'</td><td>'+fmt(values[j].total)+'</td></tr>').join('')+'</tbody></table></section>';
+}
+function profile(row,i){
+ const letter=i?'B':'A';
+ const fields=row.map((value,j)=>'<div class="weight"><label for="g-'+i+'-'+j+'">'+labels[j]+'</label><input id="g-'+i+'-'+j+'" aria-label="Élève '+letter+' : '+labels[j]+'" type="number" step="any" min="-10" max="10" value="'+value+'" required></div>');
+ return '<fieldset><legend>Élève '+letter+'</legend><p class="group">Verbes</p>'+fields.slice(0,3).join('')+'<p class="group">Objets</p>'+fields.slice(3).join('')+'</fieldset>';
+}
+byId('profiles').innerHTML=defaults.map(profile).join('');
+byId('settings').addEventListener('input',()=>{
+ if(!byId('results').hidden)byId('run-status').textContent='Poids modifiés. Relancez pour actualiser les compteurs.';
+});
+byId('settings').addEventListener('submit',e=>{
+ e.preventDefault();
+ const weights=defaults.map((row,i)=>row.map((_,j)=>byId('g-'+i+'-'+j).valueAsNumber));
+ const {counts,traces}=run(weights);
+ byId('traces').innerHTML=traces.map(traceHtml).join('');
+ byId('counts').innerHTML=actions.map(([label],j)=>'<tr><th scope="row">'+label+'</th><td>'+counts[0][j]+'</td><td>'+counts[1][j]+'</td></tr>').join('');
+ byId('total').innerHTML='<tr><th scope="row">Total</th>'+counts.map(xs=>'<td>'+xs.reduce((a,b)=>a+b,0)+'</td>').join('')+'</tr>';
+ byId('results').hidden=false;
+ byId('run-status').textContent='Nombre de fois où chaque élève a choisi l’action.';
+ byId('results').focus();
+});
+</script></body></html>

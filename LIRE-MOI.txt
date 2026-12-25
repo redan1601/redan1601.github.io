@@ -1,0 +1,3 @@
+Décompressez l’archive, puis ouvrez index.html dans un navigateur. Les trois démos fonctionnent localement, sans compte ni installation.
+
+Ces trois démos sont des versions simplifiées : elles illustrent les mécanismes des prototypes sans exécuter les scripts d’origine.
