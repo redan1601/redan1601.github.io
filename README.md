@@ -5,7 +5,7 @@
 Trois expériences personnelles autour de l'apprentissage et des architectures adaptatives :
 - **Adian** : mécanisme de reconnaissance et d'ajustement des terminaisons.
 - **Bob** : comparaison entre un réseau fixe et un réseau adaptatif (générateur et retrait informé).
-- **Labo du sens** : influence d'un sous-réseau fixe de goût sur les décisions et l'individualité.
+- **Labo du sens** : influence d'un sous-réseau fixe de goût sur les décisions et l'individualité. [Code expérimental Python et protocole reproductible](https://github.com/redan1601/labo-du-sens).
 
 Les pages décrivent les hypothèses, protocoles, résultats et limites, avec des démonstrations interactives. Les fichiers HTML fonctionnent localement, sans installation ni compte. Les démonstrations simplifiées illustrent les mécanismes ; elles ne sont pas les scripts originaux complets des prototypes.
 
